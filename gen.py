@@ -100,31 +100,24 @@ for z,_,isl in ZONES:
         for b in ["진달래 덤불","치자나무 덤불","사막 장미 덤불","극락조화 덤불","남천 덤불"]:
             if b in mat: bush[b].append(n+("*" if h else ""))
 
+from base import head, legend, foot, COMMON_LEGEND
+THEME = dict(ac="#000000", zb="#e3eef8", zt="#003a70", ln="#0645ad", mk="#7a4b00", hi="#b0157a")
+SEASON_BG = "#fdf0d8"
+LEGEND = [("?","출시 전·바뀔 수 있음"),("†","출처 1곳만"),("⋯","미기입"),("★","핵심(최종 색)"),
+          ("*","숨은 섬(다른 섬 8곳 방문 후)"),("◆","수수께끼 섬(표류별 3)"),(" ","시즌 한정 구역(기간에만 열림)",f"background:{SEASON_BG}")]
 o=[]
 w=o.append
-w("""<!DOCTYPE html>
-<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>쁘띠플래닛 노트</title>
-<meta name="claude:search" content="쁘띠플래닛(Petit Planet) 게임의 한 페이지 치트시트. 별바다 여행 섬별로 얻는 재료·꽃 씨앗·생물 수, 꽃 기본색을 얻는 곳, 꽃 교배 조합 결과를 흰 바탕의 고정폭 텍스트 표로 정리했다. 디아블로2 치트시트처럼 장식 없이 Ctrl+F로 찾는 용도.">
-<style>
-html{color-scheme:light}*{box-sizing:border-box}body{background:#fff;color:#111;font:15px/1.35 Consolas,Menlo,"D2Coding","Malgun Gothic",monospace;margin:8px;max-width:1100px}
-h2{color:#000;font-size:15px;margin:18px 0 4px;border-bottom:2px solid #000}
-table{border-collapse:collapse;width:100%}
-th{color:#555;text-align:left;font-weight:normal;border-bottom:1px solid #999}
-td,th{padding:1px 6px;vertical-align:top}
-tr:nth-child(even) td{background:#f3f3f3}
-tr.z td{color:#003a70;background:#e3eef8;font-weight:bold;padding-top:6px}
-tr.z.s td{color:#6a3d00;background:#fdf0d8}.sl{color:#b35a00}
-a{color:#0645ad}.d{color:#666;font-weight:normal}.f{color:#b0157a;font-weight:bold}.c{padding:0 3px;border-radius:2px}.m{color:#7a4b00}.n{white-space:nowrap}
-</style></head><body>
-<b>쁘띠플래닛 노트</b> <span class="d">v1.0 기준 · 갱신 2026-12-13 ·</span> <a href="#isl">섬</a> · <a href="#where">꽃 어디서</a> · <a href="#breed">교배</a>
-<div class="d">* 숨은 섬(서로 다른 섬 8곳 방문 후) · ◆ 수수께끼 섬(표류별 3) · <b>★ 최종 색</b> · † 출처 1곳만 확인 · <span class="sl">[시즌 한정]</span> 기간에만 열림 · 숫자=생물 종 수</div>
-""")
+w(head("ko","쁘띠플래닛 노트",
+ "쁘띠플래닛(Petit Planet) 게임의 한 페이지 정리. 별바다 여행 섬별로 얻는 재료·꽃 씨앗·생물 수, 꽃 기본색을 얻는 곳, 꽃 교배 조합 결과를 흰 바탕의 고정폭 텍스트 표로 정리했다. 디아블로2 치트시트처럼 장식 없이 Ctrl+F로 찾는 용도.",
+ THEME, f".c{{padding:0 3px;border-radius:2px}}tr.z.s td{{color:#6a3d00;background:{SEASON_BG}}}"))
+w('<b>쁘띠플래닛 노트</b> <span class="d">v1.0 기준 · 갱신 2026-12-13 ·</span> <a href="#isl">섬</a> · <a href="#where">꽃 어디서</a> · <a href="#breed">교배</a>')
+w(legend(LEGEND))
+w('<div class="d">섬 표의 숫자 = 생물 종 수</div>')
 w('<h2 id="isl">별바다 여행 — 섬별 획득</h2><table><tr><th>섬</th><th>재료·작물·나무</th><th>꽃 씨앗</th><th>생물</th></tr>')
 SEASON={"헤샤 H84 눈맞이†"}
 for z,note,isl in ZONES:
     if z in SEASON:
-        w(f'<tr class="z s"><td colspan="4">{E(z)} <span class="sl">[시즌 한정]</span> <span class="d">{E(note)}</span></td></tr>')
+        w(f'<tr class="z s"><td colspan="4">{E(z)} <span class="d">{E(note)}</span></td></tr>')
     else:
         w(f'<tr class="z"><td colspan="4">{E(z)} <span class="d">{E(note)}</span></td></tr>')
     for n,h,p,mat,fl,cr in isl:
@@ -147,7 +140,6 @@ for sp,src,pairs in BREED:
         if nt: rr += f' <span class="d">({E(nt)})</span>'
         w(f'<tr>{first}<td>{cspan(a)}</td><td class="d">+</td><td>{cspan(b)}</td><td class="d">→</td><td>{rr}</td></tr>')
 w('</table>')
-w('''<p class="d">Copyright © COGNOSPHERE. All Rights Reserved.</p>
-</body></html>''')
+w(foot("Copyright © COGNOSPHERE. All Rights Reserved."))
 open("index.html","w").write("\n".join(o))
 print(len("\n".join(o)))
