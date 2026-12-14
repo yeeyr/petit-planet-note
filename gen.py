@@ -108,9 +108,9 @@ LEGEND = [("?","출시 전·바뀔 수 있음"),("†","출처 1곳만"),("⋯",
 o=[]
 w=o.append
 w(head("ko","쁘띠플래닛 노트",
- "쁘띠플래닛(Petit Planet) 게임의 한 페이지 정리. 별바다 여행 섬별로 얻는 재료·꽃 씨앗·생물 수, 꽃 기본색을 얻는 곳, 꽃 교배 조합 결과를 흰 바탕의 고정폭 텍스트 표로 정리했다. 디아블로2 치트시트처럼 장식 없이 Ctrl+F로 찾는 용도.",
+ "쁘띠플래닛(Petit Planet) 게임의 한 페이지 정리. 별바다 여행 섬별로 얻는 재료·꽃 씨앗·생물 수, 꽃 기본색을 얻는 곳, 꽃 교배 조합 결과, 작물 등급별 판매가를 흰 바탕의 고정폭 텍스트 표로 정리했다. 디아블로2 치트시트처럼 장식 없이 Ctrl+F로 찾는 용도.",
  THEME, f".c{{padding:0 3px;border-radius:2px}}tr.z.s td{{color:#6a3d00;background:{SEASON_BG}}}"))
-w('<b>쁘띠플래닛 노트</b> <span class="d">v1.0 기준 · 갱신 2026-12-13 ·</span> <a href="#isl">섬</a> · <a href="#where">꽃 어디서</a> · <a href="#breed">교배</a>')
+w('<b>쁘띠플래닛 노트</b> <span class="d">v1.0 기준 · 갱신 2026-12-14 ·</span> <a href="#isl">섬</a> · <a href="#where">꽃 어디서</a> · <a href="#breed">교배</a> · <a href="#crop">작물값</a>')
 w(legend(LEGEND))
 w('<div class="d">섬 표의 숫자 = 생물 종 수</div>')
 w('<h2 id="isl">별바다 여행 — 섬별 획득</h2><table><tr><th>섬</th><th>재료·작물·나무</th><th>꽃 씨앗</th><th>생물</th></tr>')
@@ -140,6 +140,15 @@ for sp,src,pairs in BREED:
         if nt: rr += f' <span class="d">({E(nt)})</span>'
         w(f'<tr>{first}<td>{cspan(a)}</td><td class="d">+</td><td>{cspan(b)}</td><td class="d">→</td><td>{rr}</td></tr>')
 w('</table>')
+w('<h2 id="crop">작물 판매가</h2><table><tr><th>작물</th><th>작은</th><th>일반</th><th>특이한·풍성한</th><th>몽환의</th><th>색 왕관</th></tr>')
+CROPS=[("3번 수확","토마토 멜론 감자 파인애플 양배추 옥수수 딸기 오이 당근 가지 블루베리 패션프루트",12,24,50,300,"450 · 540"),
+       ("1번 수확","밀 벼 고추 마늘 용과",6,12,25,150,"225 · 270")]
+for g,names,*v in CROPS:
+    w(f'<tr class="z"><td colspan="6">{E(g)} <span class="d">{E(names)}</span></td></tr>')
+    w('<tr><td class="d">글렌 상점</td>'+"".join(f'<td class="n">{E(str(x))}</td>' for x in v)+'</tr>')
+    lo,hi=v[0],int(v[-1].split()[-1])
+    w(f'<tr><td class="d">청과시장?</td><td class="n">{lo//2}~{lo*2}</td><td class="n">{v[1]//2}~{v[1]*2}</td><td class="n">{v[2]//2}~{v[2]*2}</td><td class="n">{v[3]//2}~{v[3]*2}</td><td class="n">{int(v[4].split()[0])//2}~{hi*2}</td></tr>')
+w('</table><div class="d">최저 = 작은 · 최고 = 색 왕관 중 드문 쪽(540/270) · 청과시장 = 글렌 값의 ½~2배, 전날 같은 시장 수확량이 적을수록 비쌈, 12:00·20:00 갱신 · 매입 기간 전에 수확한 건 50% · 마늘 용과 블루베리 패션프루트는 청과시장 매입 없음 · 몽환의 = 농사 Lv6 과제 후† · 색 왕관 = 농사 Lv12부터†, 주변에 같은 색 식물 2개+ → 450/225, 4개+ → 540/270† · 왕관 색은 작물마다 다름</div>')
 w(foot("Copyright © COGNOSPHERE. All Rights Reserved."))
 open("index.html","w").write("\n".join(o))
 print(len("\n".join(o)))
