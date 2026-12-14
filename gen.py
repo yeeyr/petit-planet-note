@@ -108,9 +108,9 @@ LEGEND = [("?","출시 전·바뀔 수 있음"),("†","출처 1곳만"),("⋯",
 o=[]
 w=o.append
 w(head("ko","쁘띠플래닛 노트",
- "쁘띠플래닛(Petit Planet) 게임의 한 페이지 정리. 별바다 여행 섬별로 얻는 재료·꽃 씨앗·생물 수, 꽃 기본색을 얻는 곳, 꽃 교배 조합 결과, 작물 등급별 판매가를 흰 바탕의 고정폭 텍스트 표로 정리했다. 디아블로2 치트시트처럼 장식 없이 Ctrl+F로 찾는 용도.",
+ "쁘띠플래닛(Petit Planet) 게임의 한 페이지 정리. 별바다 여행 섬별로 얻는 재료·꽃 씨앗·생물 수, 이웃 만나는 섬, 꽃 기본색을 얻는 곳, 꽃 교배 조합 결과, 작물 등급별 판매가를 흰 바탕의 고정폭 텍스트 표로 정리했다. 디아블로2 치트시트처럼 장식 없이 Ctrl+F로 찾는 용도.",
  THEME, f".c{{padding:0 3px;border-radius:2px}}tr.z.s td{{color:#6a3d00;background:{SEASON_BG}}}"))
-w('<b>쁘띠플래닛 노트</b> <span class="d">v1.0 기준 · 갱신 2026-12-14 ·</span> <a href="#isl">섬</a> · <a href="#where">꽃 어디서</a> · <a href="#breed">교배</a> · <a href="#crop">작물값</a>')
+w('<b>쁘띠플래닛 노트</b> <span class="d">v1.0 기준 · 갱신 2026-12-14 ·</span> <a href="#isl">섬</a> · <a href="#nb">이웃</a> · <a href="#where">꽃 어디서</a> · <a href="#breed">교배</a> · <a href="#crop">작물값</a>')
 w(legend(LEGEND))
 w('<div class="d">섬 표의 숫자 = 생물 종 수</div>')
 w('<h2 id="isl">별바다 여행 — 섬별 획득</h2><table><tr><th>섬</th><th>재료·작물·나무</th><th>꽃 씨앗</th><th>생물</th></tr>')
@@ -124,6 +124,14 @@ for z,note,isl in ZONES:
     for n,h,p,mat,fl,cr in isl:
         w(f'<tr><td class="n">{E(n)}{h}{p}</td><td class="m">{E(mat) or NONE}</td><td>{colorize(fl) or NONE}</td><td class="d n">{E(cr)}</td></tr>')
 w('</table><div class="d">모든 섬: 표류별 1개(◆ 섬은 3개, 한 번만) · 나무 상자 1개(나무 수액·코인, 방문마다) · H84 과일나무 미확인<br>특이한/풍성한 작물은 "풍부한 섬"일 때만. 한정 채집물은 같은 섬도 출현이 다를 수 있음 → 섬 상세 정보 확인.</div>')
+NB=[("헤샤 H83",0,[("즉흥 그림자극 섬","만만",""),("풀벌레 우는 자연의 섬","이사키","타파 거주자만"),("황혼 해변의 섬","도제랑","")]),
+    ("타파 T31",0,[("풀을 거닐고 나무에 깃드는 섬","사피르","헤샤 거주자만"),("순항로 갈림길의 섬","하페노",""),("풍성한 열매의 섬","티카","")]),
+    ("헤샤 H84 눈맞이",1,[("구름이 낮잠 자는 섬","메돌린","낮†"),("암석 광산 미로의 섬","리벨라","낮†"),("옛 고향의 섬","하옥","밤†")])]
+w('<h2 id="nb">이웃 만나는 섬</h2><div class="d">안 가 본 섬(?)에 들어가거나 구역 섬을 다 돈 뒤 아무 섬에 들어가면 그 섬 대신 나옴† · 이웃만 있고 표류별·상자 없음†</div><table><tr><th>섬</th><th>이웃</th><th>비고</th></tr>')
+for z,sea,rows in NB:
+    w(f'<tr class="z{" s" if sea else ""}"><td colspan="3">{E(z)}</td></tr>')
+    for n,nb,nt in rows: w(f'<tr><td class="n">{E(n)}</td><td>{E(nb)}</td><td class="d">{E(nt)}</td></tr>')
+w('</table><div class="d">[시즌 한정] 하옥·메돌린·리벨라는 2027-02-22 06:59 전까지 두 번 만나고 친밀도 2 → 입주 초대, 입주하면 계속 남음<br>[시즌 한정] 스노웰 플래닛(눈 덮인 온천): 플래닛 정거장 건설 후 관련 임무로 열림, 시즌 스토리 6장 · 시즌 생물 48종 다 모으면 한정 가구 만물의 책† · 이웃 기념 선물·원더 기프트 교환은 시즌 끝나면 불가†</div>')
 w('<h2 id="where">꽃 기본색 어디서</h2><table><tr><th>꽃</th><th>얻는 곳</th></tr>')
 for sp,src,_ in BREED:
     s = src or " · ".join(dict.fromkeys(where.get(sp,[])))
