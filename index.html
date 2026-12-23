@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>쁘띠플래닛 노트</title>
-<meta name="claude:search" content="쁘띠플래닛(Petit Planet) 게임의 한 페이지 정리. 별바다 여행 섬별로 얻는 재료·꽃 씨앗·생물 수, 이웃 만나는 섬, 꽃 기본색을 얻는 곳, 꽃 교배 조합 결과, 작물 등급별 판매가, 특수 작물(특이한·풍성한·환상의·색 왕관) 만드는 법과 상점에 없는 씨앗 얻는 곳을 흰 바탕의 고정폭 텍스트 표로 정리했다. 디아블로2 치트시트처럼 장식 없이 Ctrl+F로 찾는 용도.">
+<meta name="claude:search" content="쁘띠플래닛(Petit Planet) 게임의 한 페이지 정리. 매일 할 일 체크 목록(초기화 시간, 스타 앵커, 바위·나무·흙무더기), 별바다 여행 섬별로 얻는 재료·꽃 씨앗·생물 수, 이웃 만나는 섬, 꽃 기본색을 얻는 곳, 꽃 교배 조합 결과, 작물 등급별 판매가, 특수 작물(특이한·풍성한·환상의·색 왕관) 만드는 법과 상점에 없는 씨앗 얻는 곳을 흰 바탕의 고정폭 텍스트 표로 정리했다. 디아블로2 치트시트처럼 장식 없이 Ctrl+F로 찾는 용도.">
 <style>
 html{color-scheme:light}*{box-sizing:border-box}
 body{background:#fff;color:#111;font:15px/1.35 Consolas,Menlo,"D2Coding","Malgun Gothic",monospace;margin:8px;max-width:1100px}
@@ -19,8 +19,24 @@ a{color:#0645ad}
 .k{display:inline-block;width:16px;height:16px;line-height:14px;text-align:center;border:1px solid #bbb;background:#f3f3f3;color:#111;font-weight:bold;margin-right:3px;vertical-align:middle}
 .c{padding:0 3px;border-radius:2px}tr.z.s td{color:#6a3d00;background:#fdf0d8}
 </style></head><body>
-<b>쁘띠플래닛 노트</b> <span class="d">v1.0 기준 · 갱신 2026-12-23 ·</span> <a href="#isl">섬</a> · <a href="#nb">이웃</a> · <a href="#where">꽃 어디서</a> · <a href="#breed">교배</a> · <a href="#crop">작물값</a> · <a href="#sp">특수 작물</a>
+<b>쁘띠플래닛 노트</b> <span class="d">v1.0 기준 · 갱신 2026-12-23 ·</span> <a href="#day">일일</a> · <a href="#isl">섬</a> · <a href="#nb">이웃</a> · <a href="#where">꽃 어디서</a> · <a href="#breed">교배</a> · <a href="#crop">작물값</a> · <a href="#sp">특수 작물</a>
 <div class="lg"><b>범례</b><span class="li"><span class="k">?</span>출시 전·바뀔 수 있음</span><span class="li"><span class="k">†</span>출처 1곳만</span><span class="li"><span class="k">⋯</span>미기입</span><span class="li"><span class="k">★</span>핵심(최종 색)</span><span class="li"><span class="k">*</span>숨은 섬(다른 섬 8곳 방문 후)</span><span class="li"><span class="k">◆</span>수수께끼 섬(표류별 3)</span><span class="li"><span class="k" style="background:#fdf0d8"> </span>시즌 한정 구역(기간에만 열림)</span></div>
+<h2 id="day">일일 체크</h2><div class="d">초기화 매일 07:00 한국 시간(서버 06:00) · 바위·나무·흙무더기·상점·발자취 같이 초기화</div><table><tr><th>할 일</th><th>한도·메모</th></tr>
+<tr><td class="n">□ 스타 앵커 사기</td><td>상점 일일 탭 하루 3개, 1개 100 발자취† · 최대 10개 보유 · 섬 착륙 1번에 1개</td></tr>
+<tr><td class="n">□ 이웃 대화·선물</td><td>첫 대화 친밀도↑ · 선물 이웃마다 하루 1번</td></tr>
+<tr><td class="n">□ 물 주기·수확</td><td>꽃·작물 매일 물, 물 준 작물만 하루 1단계 자람† · 꽃 교배도 물 필요</td></tr>
+<tr><td class="n">□ 바위 깨기</td><td>5번 치면 깨짐 → 다음 날 행성 아무 데나 다시 생김† · 돌 대부분, 석영·철광석 가끔 · 하루 개수 ⋯</td></tr>
+<tr><td class="n">□ 나무 치기</td><td>나무마다 하루 3번 목재·아이템†</td></tr>
+<tr><td class="n">□ 흙무더기 파기</td><td>루카 나무 Lv9부터 · 삽 · 운석 광석 보통 2개씩, 하루 5~8개 · 유성우 본 다음 날 더 많음</td></tr>
+<tr><td class="n">□ 일일 발자취</td><td>활동 진행도 채우고 보상 · 다시 찰 때마다 필요량 400→200→100→50† · 일상의 서포터 200 발자취 + 루카 1†</td></tr>
+<tr><td class="n">□ 스타 오더</td><td>약 1시간마다 새 주문† · 하루 수락 한도 있음, 배달 Lv2에서 늘어남</td></tr>
+<tr><td class="n">□ 청과시장</td><td>13:00·21:00 값 바뀜 → 비쌀 때 판매 (작물값 표)</td></tr>
+<tr><td class="n">□ 상점 신상</td><td>글렌 상점·일일 탭 매일 교체, 일일 구매 한도 있음</td></tr>
+<tr><td class="n">□ 요리</td><td>요리마다 하루 5인분까지 숙련도 오름†</td></tr>
+<tr><td class="n">□ 은하 마켓</td><td>바자 젤리 하루 80까지(이벤트끼리 합산) · 토크 매입 하루 1번</td></tr>
+<tr><td class="n">□ 이웃 상점</td><td>도제랑 모자 상자 1 · 메돌린 인형 1(아이디어 카드 2) · 친밀도 2부터†</td></tr>
+<tr><td class="n">□ 출석 이벤트</td><td>진행 중이면 보상 받기</td></tr>
+</table>
 <div class="d">섬 표의 숫자 = 생물 종 수</div>
 <h2 id="isl">별바다 여행 — 섬별 획득</h2><table><tr><th>섬</th><th>재료·작물·나무</th><th>꽃 씨앗</th><th>생물</th></tr>
 <tr class="z"><td colspan="4">헤샤 H83 <span class="d">헤샤 시작 구역.</span></td></tr>
@@ -159,7 +175,7 @@ a{color:#0645ad}
 <tr class="z"><td colspan="6">1번 수확 <span class="d">밀 벼 고추 마늘 용과</span></td></tr>
 <tr><td class="d">글렌 상점</td><td class="n">6</td><td class="n">12</td><td class="n">25</td><td class="n">150</td><td class="n">225 · 270</td></tr>
 <tr><td class="d">청과시장?</td><td class="n">3~12</td><td class="n">6~24</td><td class="n">12~50</td><td class="n">75~300</td><td class="n">112~540</td></tr>
-</table><div class="d">최저 = 비실한 · 최고 = 색 왕관 중 비싼 색(540/270) · 청과시장 = 글렌 값의 ½~2배, 전날 같은 시장 수확량이 적을수록 비쌈, 12:00·20:00 갱신 · 매입 기간 전에 수확한 건 50% · 마늘 용과 블루베리 패션프루트는 청과시장 매입 없음 · 만드는 법은 <a href="#sp">특수 작물</a></div>
+</table><div class="d">최저 = 비실한 · 최고 = 색 왕관 중 비싼 색(540/270) · 청과시장 = 글렌 값의 ½~2배, 전날 같은 시장 수확량이 적을수록 비쌈, 13:00·21:00 갱신(서버 12:00·20:00) · 매입 기간 전에 수확한 건 50% · 마늘 용과 블루베리 패션프루트는 청과시장 매입 없음 · 만드는 법은 <a href="#sp">특수 작물</a></div>
 <h2 id="sp">특수 작물</h2><table><tr><th>등급</th><th>만드는 법</th><th>농사 레벨</th></tr>
 <tr><td class="n">특이한</td><td>다른 작물끼리 섞어 심기(체스판처럼) · 매일 물</td><td class="n">Lv1</td></tr>
 <tr><td class="n">풍성한</td><td>같은 작물 붙여 심기(대각선도 OK, 3×3 추천) · 매일 물</td><td class="n">Lv1</td></tr>
